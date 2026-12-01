@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="web_standard" name="shell-type" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    @layer base {
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main>:first-child {
+        margin-top: 0 !important;
+      }
+
+      main>:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script
+    id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary": "#bfc8cf", "inverse-surface": "#dbe3ed", "outline-variant": "#43474c", "secondary-fixed": "#d6e4f4", "surface-tint": "#b3c9dd", "tertiary-fixed": "#dbe4eb", "on-tertiary": "#293237", "secondary-fixed-dim": "#bac8d8", "on-primary": "#1d3342", "on-secondary-fixed-variant": "#3b4855", "on-error": "#690005", "inverse-on-surface": "#293139", "on-secondary": "#25323e", "on-error-container": "#ffdad6", "on-tertiary-fixed-variant": "#3f484e", "inverse-primary": "#4c6172", "primary-fixed-dim": "#b3c9dd", "primary-fixed": "#cfe5f9", "on-surface": "#dbe3ed", "surface-container-lowest": "#070f16", "surface-container": "#182028", "surface-dim": "#0c141b", "surface-container-high": "#232b32", "tertiary-fixed-dim": "#bfc8cf", "error": "#ffb4ab", "on-surface-variant": "#c3c7cc", "surface-container-highest": "#2e363d", "surface-container-low": "#141c24", "on-primary-container": "#cae0f4", "on-secondary-fixed": "#0f1d28", "error-container": "#93000a", "surface": "#0c141b", "outline": "#8d9196", "on-tertiary-container": "#d6dfe6", "on-tertiary-fixed": "#141d22", "on-primary-fixed-variant": "#344959", "surface-variant": "#2e363d", "secondary": "#bac8d8", "primary": "#b3c9dd", "tertiary-container": "#5a6369", "on-secondary-container": "#a9b7c6", "surface-bright": "#323a42", "on-primary-fixed": "#061e2c", "background": "#0c141b", "primary-container": "#4f6475", "on-background": "#dbe3ed", "secondary-container": "#3b4855" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-md": "1rem", "margin": "2rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-xl": "2.5rem", "space-sm": "0.5rem" }, fontFamily: { "label-lg": ["Public Sans"], "display-lg": ["Space Grotesk"], "body-lg": ["Inter"], "body-sm": ["Inter"], "display-lg-mobile": ["Space Grotesk"], "body-md": ["Inter"], "label-md": ["Public Sans"], "headline-lg": ["Space Grotesk"], "label-sm": ["Public Sans"], "headline-md": ["Space Grotesk"], "headline-sm": ["Space Grotesk"] }, fontSize: { "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }] } } } };</script>
+</head>
+
+<body class="bg-surface font-body-md text-on-surface antialiased">
+  <header class="fixed top-0 left-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.25)]">
+    <div class="h-20 max-w-[1200px] mx-auto px-gutter flex items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-md">
+        <div class="flex items-center gap-space-sm"><span
+            class="px-space-sm py-space-xs rounded bg-surface-container-highest text-tertiary-fixed font-label-sm text-label-sm uppercase tracking-wider">RPV
+            · 2026</span>
+          <div class="h-4 w-[1px] bg-outline-variant/40 hidden sm:block"></div><span
+            class="hidden sm:block font-headline-sm text-headline-sm text-on-surface tracking-tight truncate max-w-xs md:max-w-md">Portfólio
+            Avaliativo</span>
+        </div>
+      </div>
+      <nav class="hidden lg:flex items-center gap-space-xs"
+        data-active-classes="bg-primary-container text-on-primary-container rounded-lg font-label-md"><a
+          class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-colors"
+          data-path="apresentacao" href="#apresentacao">Apresentação</a><a
+          class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-colors"
+          data-path="linha-do-tempo" href="#linha-do-tempo">Aulas</a><a
+          class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-colors"
+          data-path="atividade-ava" href="#atividade-ava">Atividade AVA</a><a
+          class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-colors"
+          data-path="sintese" href="#sintese">Conclusão</a></nav>
+      <div class="flex items-center gap-space-md">
+        <div class="hidden md:flex flex-col items-end"><span
+            class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Matrícula</span><span
+            class="font-label-md text-label-md text-tertiary font-medium font-mono">FC20262293</span></div>
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span
+            class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]">
+    <div class="flex flex-col w-full">
+      <!-- SECTION 1: HERO & IDENTIFICAÇÃO -->
+      <section
+        class="w-full bg-gradient-to-b from-surface via-surface-container to-surface-dim py-space-xl relative overflow-hidden"
+        id="apresentacao">
+        <!-- Subtle technical grid background -->
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style="background-image: radial-gradient(#dbe3ed 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-[1200px] mx-auto px-gutter relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+            <!-- Left Column: Academic Statement & Overview -->
+            <div class="lg:col-span-7 flex flex-col gap-space-lg">
+              <div
+                class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-high text-tertiary font-label-sm text-label-sm tracking-wider uppercase w-fit">
+                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                PORTFÓLIO AVALIATIVO · RPV
+              </div>
+              <div class="flex flex-col gap-space-sm">
+                <h1 class="font-display-lg text-display-lg text-on-surface tracking-tight leading-tight">
+                  Portfólio de Evidências e Reflexões sobre a Aprendizagem
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                  Aqui estão reunidos, em ordem de datas, os conteúdos vistos em aula, as atividades e fotos de cada
+                  encontro e o que eu aprendi ao longo da disciplina de Relações Pessoais e Valores (RPV).
+                </p>
+              </div>
+              <!-- CTAs -->
+              <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+                <a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary-container hover:bg-surface-tint hover:text-on-primary transition-all font-label-lg text-label-lg shadow-md hover:shadow-lg"
+                  href="#linha-do-tempo">
+                  <span>Explorar Aulas</span>
+                  <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+                </a>
+                <a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-surface-container-highest text-tertiary-fixed hover:bg-surface-bright hover:text-on-surface transition-all font-label-lg text-label-lg shadow-sm"
+                  href="#atividade-ava">
+                  <span class="material-symbols-outlined text-[18px]">fact_check</span>
+                  <span>Ver Atividade AVA</span>
+                </a>
+              </div>
+            </div>
+            <!-- Right Column: Student Profile Academic Card -->
+            <div class="lg:col-span-5 w-full">
+              <div
+                class="bg-surface-container rounded-xl p-space-lg shadow-xl relative overflow-hidden flex flex-col gap-space-md">
+                <!-- Background aesthetic radial halo -->
+                <div
+                  class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-primary/10 blur-3xl pointer-events-none">
+                </div>
+                <div class="flex items-start justify-between gap-space-md">
+                  <div class="flex items-center gap-space-md">
+                    <div
+                      class="w-16 h-16 rounded-xl bg-surface-container-highest flex items-center justify-center shrink-0 relative overflow-hidden shadow-inner">
+                      <span class="material-symbols-outlined text-primary text-4xl">account_circle</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Aluno</span>
+                      <h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Gabriel Oliveira Vidal</h2>
+                      <span class="font-label-md text-label-md text-on-surface-variant font-mono">Matrícula:
+                        FC20262293</span>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="space-y-space-xs text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low p-space-md rounded-lg">
+                  <div class="flex justify-between items-center py-1">
+                    <span class="text-tertiary">Disciplina:</span>
+                    <span class="text-on-surface font-medium text-right">Relações Pessoais e Valores</span>
+                  </div>
+                  <div class="flex justify-between items-center py-1">
+                    <span class="text-tertiary">Semestre:</span>
+                    <span class="text-on-surface font-medium">2026 · 2º Semestre</span>
+                  </div>
+                  <div class="flex justify-between items-center py-1">
+                    <span class="text-tertiary">Formato:</span>
+                    <span class="text-on-surface font-medium">Aulas presenciais e AVA</span>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-highest text-tertiary font-label-sm text-label-sm w-fit">
+                  <span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+                  Portfólio completo em ordem de datas
+                </div>
+                <blockquote
+                  class="italic text-body-sm font-body-sm text-on-surface-variant pl-space-sm border-l-2 border-primary/40">
+                  "Aprender vai além da sala de aula: está ligado às escolhas que fazemos no dia a dia."
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- SECTION 2: LINHA DO TEMPO CRONOLÓGICA -->
+      <section class="w-full bg-surface-dim py-space-xl" id="linha-do-tempo">
+        <div class="max-w-[1200px] mx-auto px-gutter flex flex-col gap-space-lg">
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+            <div class="flex flex-col gap-space-xs max-w-2xl">
+              <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">AULAS EM ORDEM DE
+                DATA</span>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface">Linha do Tempo — Aula por Aula</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Todas as datas previstas da disciplina, com o que foi visto em aula, os registros feitos e minha
+                reflexão pessoal.
+              </p>
+            </div>
+            <!-- Filter Tabs (Interactive Vanilla JS) -->
+            <div class="flex flex-wrap gap-space-xs bg-surface-container-low p-1.5 rounded-xl self-start md:self-auto"
+              id="timeline-filters">
+              <button
+                class="filter-btn active px-space-md py-space-xs rounded-lg text-label-sm font-label-sm transition-all bg-primary-container text-on-primary-container"
+                data-filter="all" type="button">
+                Todas as Datas (9)
+              </button>
+              <button
+                class="filter-btn px-space-md py-space-xs rounded-lg text-label-sm font-label-sm transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
+                data-filter="presencial" type="button">
+                Encontros Presenciais (6)
+              </button>
+              <button
+                class="filter-btn px-space-md py-space-xs rounded-lg text-label-sm font-label-sm transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
+                data-filter="ava" type="button">
+                Atividade AVA (1)
+              </button>
+              <button
+                class="filter-btn px-space-md py-space-xs rounded-lg text-label-sm font-label-sm transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high"
+                data-filter="ocorrencia" type="button">
+                Ocorrências (2)
+              </button>
+            </div>
+          </div>
+          <!-- Timeline Entries Container -->
+          <div
+            class="relative flex flex-col gap-space-lg pl-4 sm:pl-8 before:absolute before:left-1 sm:before:left-3 before:top-4 before:bottom-4 before:w-[2px] before:bg-surface-container-highest">
+            <!-- 1. 12/08/2026 - Encontro 01 -->
+            <div class="timeline-item relative flex flex-col gap-space-sm" data-category="presencial">
+              <div
+                class="absolute -left-[21px] sm:-left-[29px] top-6 w-3 h-3 rounded-full bg-primary ring-4 ring-surface-dim">
+              </div>
+              <div class="bg-surface-container rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+                <div class="flex flex-wrap items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm">
+                    <span
+                      class="font-label-md text-label-md font-mono text-tertiary bg-surface-container-high px-space-sm py-space-xs rounded">12/08/2026</span>
+                    <span
+                      class="font-label-sm text-label-sm px-space-sm py-space-xs rounded bg-surface-container-highest text-primary font-medium">Encontro
+                      01 · Presencial</span>
+                  </div>
+                  <span class="text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">schedule</span> 19h00 - 22h30
+                  </span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Integração, Identidade e Vínculos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-xs">
+                  <!-- Conteúdo -->
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-primary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                      <span>Conteúdo Ministrado</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Dinâmica em grupos aleatórios para os alunos se conhecerem melhor, melhorarem a comunicação e
+                      falarem sobre suas experiências na faculdade e no trabalho.
+                    </p>
+                  </div>
+                  <!-- Evidências -->
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">photo_library</span>
+                      <span>Evidências de Aprendizagem</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Anotações da conversa em grupo com 6 integrantes, destacando qualidades, pontos a melhorar,
+                      motivos da escolha do curso e foto da atividade em sala.
+                    </p>
+                    <div class="mt-space-xs h-24 rounded overflow-hidden">
+                      <img class="w-full h-full object-cover"
+                        data-alt="Caderno acadêmico aberto em mesa de madeira escura com anotações conceituais manuscritas sobre relações humanas, identidade e ética, fotografia documental em iluminação suave com tons de ardósia e azul escuro acadêmico."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDScGQr3larZd4XqelXxN7KzuVQJrSjZpjXV1anMfwDXC3oBz-6RZ2NOJ1LLtOSrcAYfYFj4nXrmyalbi149Bqjn33aKQnFmmgpib9DHapWYFbBeAUUOTlr9QLFtIoM2UudkmsII9dLXHdmNKt1yAyU4loPF2e9TOnxNruQDuGd-vBoajfM2s_rW3PVFacm2g_Rdy7LVGEAHiTSKluQ3Ri1nxxoojTXroTBvd_0eEk0imizuFW5W40fWCiq48YBjyk" />
+                    </div>
+                  </div>
+                  <!-- Reflexão -->
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-tertiary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">psychology</span>
+                      <span>Reflexão Pessoal</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface italic">
+                      "Conversar com colegas que eu ainda não conhecia ajudou a quebrar o gelo na turma e mostrou que
+                      nossas escolhas do dia a dia vão construindo o nosso caminho."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 2. 26/08/2026 - Encontro 02 -->
+            <div class="timeline-item relative flex flex-col gap-space-sm" data-category="presencial">
+              <div
+                class="absolute -left-[21px] sm:-left-[29px] top-6 w-3 h-3 rounded-full bg-primary ring-4 ring-surface-dim">
+              </div>
+              <div class="bg-surface-container rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+                <div class="flex flex-wrap items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm">
+                    <span
+                      class="font-label-md text-label-md font-mono text-tertiary bg-surface-container-high px-space-sm py-space-xs rounded">26/08/2026</span>
+                    <span
+                      class="font-label-sm text-label-sm px-space-sm py-space-xs rounded bg-surface-container-highest text-primary font-medium">Encontro
+                      02 · Presencial</span>
+                  </div>
+                  <span class="text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">schedule</span> 19h00 - 22h30
+                  </span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Competências, Escolhas e Felicidade</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-xs">
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-primary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                      <span>Conteúdo Ministrado</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Conversa sobre o que é felicidade, como nossas escolhas influenciam a vida pessoal e profissional
+                      e quais habilidades são importantes para o nosso curso.
+                    </p>
+                  </div>
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">photo_library</span>
+                      <span>Evidências de Aprendizagem</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Respostas às perguntas feitas em grupo sobre amizades e felicidade, além da foto do slide
+                      apresentado em sala.
+                    </p>
+                    <div class="mt-space-xs h-24 rounded overflow-hidden">
+                      <img class="w-full h-full object-cover"
+                        data-alt="Projeção em sala de aula universitária exibindo diagramas conceituais sobre competências socioemocionais e tomada de decisão ética, com silhuetas de estudantes em ambiente acadêmico sério com paleta glacial e ardósia."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtxUnoLaJ4p0ZEwAfAfd4l5BZ7Rib2_ZR81wRkReT6ia3rYU8bJIjHR3_jARbocCmDCZ3KxNoer1g6HI_2MDanf7AMOp114cnPJFDs9IAfm6RI5k6AO5uo7guMUKPxySI1iUd8JjfObAidmly_wZ5ALWO9zUlSaChMSKL9I_JGjjwLhuJUrV9-Gyk7SczQZTSIB8sGI3D9jKIAr2G8FdE6AsXqWg0teaaCgMvPevR5VnMPDBRh6DLpbRt-FCKpWtw" />
+                    </div>
+                  </div>
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-tertiary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">psychology</span>
+                      <span>Reflexão Pessoal</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface italic">
+                      "Entendi que felicidade não é um objetivo distante, mas algo que construímos quando fazemos a
+                      nossa vida e as nossas escolhas valerem a pena."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 3. 09/09/2026 - Encontro 03 -->
+            <div class="timeline-item relative flex flex-col gap-space-sm" data-category="presencial">
+              <div
+                class="absolute -left-[21px] sm:-left-[29px] top-6 w-3 h-3 rounded-full bg-primary ring-4 ring-surface-dim">
+              </div>
+              <div class="bg-surface-container rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+                <div class="flex flex-wrap items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm">
+                    <span
+                      class="font-label-md text-label-md font-mono text-tertiary bg-surface-container-high px-space-sm py-space-xs rounded">09/09/2026</span>
+                    <span
+                      class="font-label-sm text-label-sm px-space-sm py-space-xs rounded bg-surface-container-highest text-primary font-medium">Encontro
+                      03 · Presencial</span>
+                  </div>
+                  <span class="text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">schedule</span> 19h00 - 22h30
+                  </span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Gincana da Ética e Moral</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-xs">
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-primary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                      <span>Conteúdo Ministrado</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Diferença entre Moral (regras e costumes da sociedade) e Ética (refletir sobre o que é certo
+                      fazer). Discussão de situações práticas em formato de gincana entre equipes.
+                    </p>
+                  </div>
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">photo_library</span>
+                      <span>Evidências de Aprendizagem</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Fotos da atividade em sala e anotações dos debates sobre ética, moral e situações do dia a dia.
+                    </p>
+                    <div class="mt-space-xs h-24 rounded overflow-hidden">
+                      <img class="w-full h-full object-cover"
+                        data-alt="Mesa de workshop acadêmico com cartazes de debates conceituais sobre ética kantiana versus utilitarismo, fichas de estudos de caso e canetas em atmosfera de estudo focado e tonalidades azuis profundas."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuALtSQP1FiZ-PZhAlHHeKvSORStnN_Dlbe3tmyw0RMRfXTcKiNIShemDZgYnW4_Yl_hkj78lmmTICdSJ3rIA4tNp2uyOC7__DAE2wN0I1_Uw3KuVhN10VLnFKXMmy9_E9Id7kKbQQ-39FymaLCsloeYnMqd275_e78aczjH2_LZEiwKT-HWpOee5waP_mWCi1knGYrurzxKUM2B1z7YMHMq4BtZJeqoPL2gCn5PQAlInWEsLpRpg9FB0qxTynOegqQ" />
+                    </div>
+                  </div>
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-tertiary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">psychology</span>
+                      <span>Reflexão Pessoal</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface italic">
+                      "A ética nos faz pensar antes de agir, procurando fazer o que é correto mesmo quando ninguém está
+                      olhando."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 4. 23/09/2026 - ATIVIDADE AVA (PROMINENT ICE MIST CARD) -->
+            <div class="timeline-item relative flex flex-col gap-space-sm" data-category="ava" id="atividade-ava">
+              <div
+                class="absolute -left-[21px] sm:-left-[29px] top-6 w-3 h-3 rounded-full bg-secondary-fixed ring-4 ring-surface-dim">
+              </div>
+              <!-- High-Contrast Ice Mist Surface with Deep Ink Text (#0F171E / on-primary style) -->
+              <div
+                class="bg-secondary-fixed text-on-secondary-fixed rounded-xl p-space-lg shadow-2xl flex flex-col gap-space-md">
+                <div
+                  class="flex flex-wrap items-center justify-between gap-space-sm border-b border-on-secondary-fixed/15 pb-space-sm">
+                  <div class="flex items-center gap-space-sm">
+                    <span
+                      class="font-label-md text-label-md font-mono bg-on-secondary-fixed text-secondary-fixed px-space-sm py-space-xs rounded">23/09/2026</span>
+                    <span
+                      class="font-label-sm text-label-sm px-space-sm py-space-xs rounded bg-surface-container text-on-surface font-semibold uppercase tracking-wider">
+                      Atividade no AVA · Entregue
+                    </span>
+                  </div>
+                  <div
+                    class="inline-flex items-center gap-1 font-label-sm text-label-sm px-space-sm py-1 rounded bg-on-secondary-fixed/10 text-on-secondary-fixed font-medium">
+                    <span class="material-symbols-outlined text-[16px] text-primary-container">verified</span>
+                    <span>Entrega comprovada no AVA</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span
+                    class="font-label-sm text-label-sm text-on-secondary-fixed/70 uppercase tracking-widest">Atividade
+                    Remota</span>
+                  <h3
+                    class="font-display-lg-mobile text-display-lg-mobile text-on-secondary-fixed font-bold tracking-tight">
+                    Atividade AVA: Leitura e Responsabilidade Profissional
+                  </h3>
+                  <p class="font-body-md text-body-md text-on-secondary-fixed/90 max-w-3xl">
+                    Leitura do material indicado no AVA e resposta às 4 perguntas propostas pelo professor sobre estudo,
+                    ética na programação, acessibilidade e projeto de vida.
+                  </p>
+                </div>
+                <!-- The 4 Core Answered Questions in Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mt-space-xs">
+                  <!-- Questão 1 -->
+                  <div class="bg-surface-bright/20 p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs font-label-md text-label-md font-bold text-on-secondary-fixed">
+                      <span
+                        class="w-6 h-6 rounded-full bg-on-secondary-fixed text-secondary-fixed flex items-center justify-center text-xs">1</span>
+                      <span>Conhecimento e Formação Ética</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-secondary-fixed/85 leading-relaxed">
+                      Por que estudar com dedicação faz diferença e qual é o risco de apenas "empurrar com a barriga" na
+                      faculdade e no trabalho.
+                    </p>
+                  </div>
+                  <!-- Questão 2 -->
+                  <div class="bg-surface-bright/20 p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs font-label-md text-label-md font-bold text-on-secondary-fixed">
+                      <span
+                        class="w-6 h-6 rounded-full bg-on-secondary-fixed text-secondary-fixed flex items-center justify-center text-xs">2</span>
+                      <span>Quando um Bug se Torna um Problema Ético?</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-secondary-fixed/85 leading-relaxed">
+                      Até que ponto a falta de atenção ou de preparo ao programar deixa de ser um erro simples e passa a
+                      prejudicar usuários e empresas.
+                    </p>
+                  </div>
+                  <!-- Questão 3 -->
+                  <div class="bg-surface-bright/20 p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs font-label-md text-label-md font-bold text-on-secondary-fixed">
+                      <span
+                        class="w-6 h-6 rounded-full bg-on-secondary-fixed text-secondary-fixed flex items-center justify-center text-xs">3</span>
+                      <span>Princípios, Valores e Acessibilidade</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-secondary-fixed/85 leading-relaxed">
+                      Por que pensar desde o início em pessoas com deficiência e em quem tem menos facilidade com
+                      tecnologia torna o sistema mais justo para todos.
+                    </p>
+                  </div>
+                  <!-- Questão 4 -->
+                  <div class="bg-surface-bright/20 p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs font-label-md text-label-md font-bold text-on-secondary-fixed">
+                      <span
+                        class="w-6 h-6 rounded-full bg-on-secondary-fixed text-secondary-fixed flex items-center justify-center text-xs">4</span>
+                      <span>Projeto de Vida e Rotina de Estudos</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-secondary-fixed/85 leading-relaxed">
+                      Como a organização nos estudos e o uso das ferramentas da faculdade ajudam a construir o
+                      profissional que eu quero ser.
+                    </p>
+                  </div>
+                </div>
+                <!-- Footer of card -->
+                <div
+                  class="flex items-center justify-between pt-space-xs border-t border-on-secondary-fixed/15 text-on-secondary-fixed/75 font-label-sm text-label-sm">
+                  <span>Respostas salvas no documento da atividade</span>
+                  <span>Ambiente Virtual de Aprendizagem (AVA)</span>
+                </div>
+              </div>
+            </div>
+            <!-- 5. 07/10/2026 - Ocorrência Institucional -->
+            <div class="timeline-item relative flex flex-col gap-space-sm" data-category="ocorrencia">
+              <div
+                class="absolute -left-[21px] sm:-left-[29px] top-6 w-3 h-3 rounded-full bg-outline ring-4 ring-surface-dim">
+              </div>
+              <div
+                class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+                <div class="flex items-center gap-space-md">
+                  <span
+                    class="font-label-md text-label-md font-mono text-tertiary bg-surface-container-high px-space-sm py-space-xs rounded shrink-0">07/10/2026</span>
+                  <div class="flex flex-col">
+                    <span class="font-label-sm text-label-sm text-tertiary uppercase">Registro de Data</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface">Não tivemos aula.</span>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Reunião PIBIC.</p>
+                  </div>
+                </div>
+                <span
+                  class="px-space-sm py-space-xs rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm self-start md:self-auto">
+                  Sem aula
+                </span>
+              </div>
+            </div>
+            <!-- 6. 21/10/2026 - Encontro 04 -->
+            <div class="timeline-item relative flex flex-col gap-space-sm" data-category="presencial">
+              <div
+                class="absolute -left-[21px] sm:-left-[29px] top-6 w-3 h-3 rounded-full bg-primary ring-4 ring-surface-dim">
+              </div>
+              <div class="bg-surface-container rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+                <div class="flex flex-wrap items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm">
+                    <span
+                      class="font-label-md text-label-md font-mono text-tertiary bg-surface-container-high px-space-sm py-space-xs rounded">21/10/2026</span>
+                    <span
+                      class="font-label-sm text-label-sm px-space-sm py-space-xs rounded bg-surface-container-highest text-primary font-medium">Encontro
+                      04 · Presencial</span>
+                  </div>
+                  <span class="text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">schedule</span> 19h00 - 22h30
+                  </span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Criação da Paródia em Equipe</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-xs">
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-primary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                      <span>Conteúdo Ministrado</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Trabalho em grupo para criar uma paródia sobre ética, moral e situações do dia a dia usando
+                      criatividade e trabalho em equipe.
+                    </p>
+                  </div>
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">photo_library</span>
+                      <span>Evidências de Aprendizagem</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Anotações sobre ética e moral ("quero, posso e devo") e foto da equipe durante a preparação da
+                      atividade.
+                    </p>
+                    <div class="mt-space-xs h-24 rounded overflow-hidden">
+                      <img class="w-full h-full object-cover"
+                        data-alt="Estudantes universitários reunidos em círculo dinâmico em sala de aula compondo e rindo juntos com folhas de letras de música e anotações, fotografia documental em iluminação intimista e estética sóbria."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJnc51KnGkh9JdYJMhcTlh15guicrQ__2iqtche__OiLrhCHcBPyeOWIhiI7AGjd-yxN00greVoQTQXX74oHynLmnLlQ-ldqDGFiF92qV5Hfk1sSpA-pRqkSaBBVOy-hqZTseJXo8NnDNXm9dF8qFeDdTIf4Pol3mF2umLLpChUnK_hOOOIDxtqqL53qjJfqFpipdUfUt29o4QUA-h43pPyw2CUPeSnLlsVadTZsw7WwLrApi9Ml7D4lsd37Cmsjk" />
+                    </div>
+                  </div>
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-tertiary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">psychology</span>
+                      <span>Reflexão Pessoal</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface italic">
+                      "Criar uma paródia em grupo tornou um assunto sério mais leve e fácil de lembrar, além de melhorar
+                      a convivência com os colegas."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 7. 04/11/2026 - Registro de Frequência -->
+            <div class="timeline-item relative flex flex-col gap-space-sm" data-category="ocorrencia">
+              <div
+                class="absolute -left-[21px] sm:-left-[29px] top-6 w-3 h-3 rounded-full bg-outline-variant ring-4 ring-surface-dim">
+              </div>
+              <div class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex items-center gap-space-md">
+                <span
+                  class="font-label-md text-label-md font-mono text-tertiary bg-surface-container-high px-space-sm py-space-xs rounded shrink-0">04/11/2026</span>
+                <span class="font-headline-sm text-headline-sm text-on-surface">Não Compareci!</span>
+              </div>
+            </div>
+            <!-- 8. 18/11/2026 - Encontro 06 -->
+            <div class="timeline-item relative flex flex-col gap-space-sm" data-category="presencial">
+              <div
+                class="absolute -left-[21px] sm:-left-[29px] top-6 w-3 h-3 rounded-full bg-primary ring-4 ring-surface-dim">
+              </div>
+              <div class="bg-surface-container rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+                <div class="flex flex-wrap items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm">
+                    <span
+                      class="font-label-md text-label-md font-mono text-tertiary bg-surface-container-high px-space-sm py-space-xs rounded">18/11/2026</span>
+                    <span
+                      class="font-label-sm text-label-sm px-space-sm py-space-xs rounded bg-surface-container-highest text-primary font-medium">Encontro
+                      06 · Presencial</span>
+                  </div>
+                  <span class="text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">schedule</span> 19h00 - 22h30
+                  </span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface">Critérios de Avaliação do Portfólio</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-xs">
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-primary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                      <span>Conteúdo Ministrado</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Explicação dos critérios de avaliação do portfólio, o que precisa ter em cada aula e dinâmica
+                      sobre competências e habilidades.
+                    </p>
+                  </div>
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">photo_library</span>
+                      <span>Evidências de Aprendizagem</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Anotações sobre a dinâmica em sala, orientações de entrega do portfólio e foto do encontro.
+                    </p>
+                    <div class="mt-space-xs h-24 rounded overflow-hidden">
+                      <img class="w-full h-full object-cover"
+                        data-alt="Documento impresso de rubrica de avaliação acadêmica com tabelas de pontuação sobre uma bancada de estudos contemporânea, acompanhado de laptop com interface escura e estilosa."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc6IY9q1T3Ik1fOEpkNx550uGiYhQESF11TwB-2VP3A9ByugBmgewtT-4ZHTXSecEUbrK7SNLQX1nzd_ohps8-dQSc_j4RXDsGxS8qlICxF-lgzbqHqHRQQXxPK-ETq3uoaue7mAuWNzVtxR1RLEhIRe56ymKxjVVamWbNgdQJCYQRi-n9gDdkWOEd-W5iwWkfHXV4uOec-C_nnxn9zTBRlVJWUKb9hOzmm7GTQnl9-cGnObRgaOyDYDIC2FVGZlk" />
+                    </div>
+                  </div>
+                  <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs">
+                    <div
+                      class="flex items-center gap-space-xs text-tertiary font-label-sm text-label-sm uppercase font-semibold">
+                      <span class="material-symbols-outlined text-[18px]">psychology</span>
+                      <span>Reflexão Pessoal</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface italic">
+                      "Organizar todas as aulas e pensar sobre o que foi aprendido ajuda a perceber a minha evolução ao
+                      longo do semestre."
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- 9. 02/12/2026 - Encerramento da Disciplina -->
+            <div class="timeline-item relative flex flex-col gap-space-sm" data-category="presencial">
+              <div
+                class="absolute -left-[21px] sm:-left-[29px] top-6 w-3 h-3 rounded-full bg-secondary-fixed ring-4 ring-surface-dim">
+              </div>
+              <div class="bg-surface-container-high rounded-xl p-space-lg shadow-lg flex flex-col gap-space-md">
+                <div class="flex flex-wrap items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-space-sm">
+                    <span
+                      class="font-label-md text-label-md font-mono text-tertiary bg-surface-container px-space-sm py-space-xs rounded">02/12/2026</span>
+                    <span
+                      class="font-label-sm text-label-sm px-space-sm py-space-xs rounded bg-primary-container text-on-primary-container font-semibold uppercase">
+                      Data Prevista · Encerramento
+                    </span>
+                  </div>
+                  <span class="text-tertiary font-label-sm text-label-sm">Fechamento da disciplina</span>
+                </div>
+                <div class="flex flex-col gap-space-xs">
+                  <h3 class="font-headline-md text-headline-md text-on-surface">Encerramento da Disciplina</h3>
+                  <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+                    Data prevista para o fechamento da matéria, conversa final sobre os portfólios entregues e conclusão
+                    das atividades do semestre.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- SECTION 3: SÍNTESE FORMATIVA & AUTOAVALIAÇÃO -->
+      <section class="w-full bg-surface-container-low py-space-xl" id="sintese">
+        <div class="max-w-[1200px] mx-auto px-gutter flex flex-col gap-space-xl">
+          <div class="flex flex-col gap-space-xs">
+            <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">CONCLUSÃO</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">O que levo da disciplina</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+              Um resumo dos principais valores e aprendizados que vou levar para a vida pessoal, para a faculdade e para
+              o trabalho.
+            </p>
+          </div>
+          <!-- Values Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+            <!-- Valor 1 -->
+            <div
+              class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-sm shadow-sm hover:shadow-md transition-shadow">
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]">diversity_3</span>
+              </div>
+              <h4 class="font-headline-sm text-headline-sm text-on-surface">Empatia</h4>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Ouvir os colegas sem julgar logo de cara, buscando entender a realidade e a opinião de cada pessoa.
+              </p>
+            </div>
+            <!-- Valor 2 -->
+            <div
+              class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-sm shadow-sm hover:shadow-md transition-shadow">
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container-highest text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]">shield_person</span>
+              </div>
+              <h4 class="font-headline-sm text-headline-sm text-on-surface">Responsabilidade</h4>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Entender que o nosso trabalho na área de tecnologia impacta diretamente a vida de outras pessoas.
+              </p>
+            </div>
+            <!-- Valor 3 -->
+            <div
+              class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-sm shadow-sm hover:shadow-md transition-shadow">
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container-highest text-tertiary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]">gavel</span>
+              </div>
+              <h4 class="font-headline-sm text-headline-sm text-on-surface">Ética no dia a dia</h4>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Agir com honestidade, transparência e respeito aos dados e à privacidade de quem usa os sistemas.
+              </p>
+            </div>
+            <!-- Valor 4 -->
+            <div
+              class="bg-surface-container rounded-xl p-space-lg flex flex-col gap-space-sm shadow-sm hover:shadow-md transition-shadow">
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]">hearing</span>
+              </div>
+              <h4 class="font-headline-sm text-headline-sm text-on-surface">Trabalho em equipe</h4>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Saber conversar, trocar ideias com calma e construir soluções em grupo mesmo quando há opiniões
+                diferentes.
+              </p>
+            </div>
+          </div>
+          <!-- General Conclusion Analytical Card -->
+          <div class="bg-surface-container rounded-xl p-space-xl shadow-lg flex flex-col gap-space-xl">
+            <div class="flex-1 flex flex-col gap-space-md">
+              <div
+                class="inline-flex items-center gap-2 text-primary font-label-md text-label-md uppercase tracking-wider">
+                <span class="material-symbols-outlined text-[18px]">auto_stories</span>
+                <span>Reflexão Final</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface">
+                O que essa matéria mudou na minha forma de pensar
+              </h3>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                A disciplina de Relações Pessoais e Valores mostrou que não basta saber só a parte técnica do curso.
+                Ajudou a perceber que a ética está nas decisões simples do dia a dia: na forma como tratamos os colegas,
+                na dedicação aos estudos e no cuidado com as pessoas que vão usar o que criamos.
+              </p>
+              <div class="flex items-center gap-space-md pt-space-xs">
+                <div
+                  class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm">
+                  G
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label-lg text-label-lg text-on-surface">Gabriel Oliveira Vidal</span>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-mono">FC20262293 · RPV
+                    2026.1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Interactive Timeline Filter Vanilla Script -->
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const filterBtns = document.querySelectorAll('#timeline-filters .filter-btn');
+          const timelineItems = document.querySelectorAll('.timeline-item');
+
+          filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              // Update active styles
+              filterBtns.forEach(b => {
+                b.classList.remove('bg-primary-container', 'text-on-primary-container', 'active');
+                b.classList.add('text-on-surface-variant');
+              });
+              btn.classList.remove('text-on-surface-variant');
+              btn.classList.add('bg-primary-container', 'text-on-primary-container', 'active');
+
+              const filterValue = btn.getAttribute('data-filter');
+
+              timelineItems.forEach(item => {
+                const itemCat = item.getAttribute('data-category');
+                if (filterValue === 'all' || itemCat === filterValue) {
+                  item.style.display = 'flex';
+                } else {
+                  item.style.display = 'none';
+                }
+              });
+            });
+          });
+        });
+      </script>
+    </div>
+  </main>
+  <footer class="w-full bg-surface-container-low shadow-[0_-1px_8px_rgba(0,0,0,0.2)]">
+    <div
+      class="max-w-[1200px] mx-auto px-gutter py-space-xl flex flex-col md:flex-row items-center justify-between gap-space-md">
+      <div class="flex flex-col items-center md:items-start gap-space-xs">
+        <p class="font-body-sm text-body-sm text-on-surface">Gabriel Oliveira Vidal · Matrícula FC20262293 · Portfólio
+          RPV 2026</p>
+        <p class="font-label-sm text-label-sm text-on-surface-variant">Relações Pessoais e Valores · Registro Reflexivo
+          de Aprendizagem e Evidências</p>
+      </div>
+      <div class="flex items-center gap-space-md text-on-surface-variant font-label-sm text-label-sm"><span
+          class="px-space-sm py-space-xs rounded bg-surface-container font-mono text-tertiary">FC20262293</span><span>Campus
+          Curitiba · 2026</span></div>
+    </div>
+  </footer>
+</body>
+
+</html>
